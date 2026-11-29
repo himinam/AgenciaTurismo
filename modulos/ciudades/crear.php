@@ -1,4 +1,5 @@
 
+
 <?php
 
 require_once __DIR__ . "/../../includes/seguridad.php";
@@ -14,10 +15,6 @@ $nombre = "";
 $departamento = "";
 $estado = "activa";
 
-/* =========================================
-   REGISTRAR CIUDAD
-========================================= */
-
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $nombre = trim($_POST["nombre"] ?? "");
@@ -28,13 +25,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $error = "El nombre de la ciudad es obligatorio.";
 
+    } elseif (mb_strlen($nombre, "UTF-8") > 150) {
+
+        $error = "El nombre de la ciudad no puede superar los 150 caracteres.";
+
+    } elseif (mb_strlen($departamento, "UTF-8") > 150) {
+
+        $error = "El departamento no puede superar los 150 caracteres.";
+
     } elseif (!in_array($estado, ["activa", "inactiva"], true)) {
 
         $error = "El estado seleccionado no es válido.";
 
     } else {
-
-        /* EVITAR CIUDADES DUPLICADAS */
 
         $consulta = $conexion->prepare("
             SELECT id
@@ -57,8 +60,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $error = "Esta ciudad ya se encuentra registrada.";
 
         } else {
-
-            /* GUARDAR CIUDAD */
 
             $stmt = $conexion->prepare("
                 INSERT INTO ciudades (
