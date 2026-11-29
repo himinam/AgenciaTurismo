@@ -1,0 +1,29 @@
+
+conexion.php
+.env
+.env.*
+!.env.example
+
+/vendor/
+/node_modules/
+
+uploads/
+uploads/comprobantes/
+uploads/comprobantes_pagos/
+
+*.log
+.DS_Store
+Thumbs.db
+
+
+# Otros proyectos y archivos de XAMPP
+/barberia/
+/xampp/
+/files for your website should be uploaded here!
+/probar_conexion.php
+/.htaccess_respaldo
+
+# Archivos temporales
+/Nuevo Documento de texto.txt
+/Nuevo Documento de texto (2).txt
+/Nuevo Documento de texto (3).txt
