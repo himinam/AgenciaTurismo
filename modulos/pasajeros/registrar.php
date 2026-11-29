@@ -181,6 +181,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 );
             }
 
+                        if ($cedula !== "") {
+
+                $sql_duplicado = "
+                    SELECT id
+                    FROM pasajeros
+                    WHERE viaje_id = ?
+                      AND TRIM(cedula) = ?
+                      AND estado = 'inscrito'
+                    LIMIT 1
+                ";
+
+                $stmt = $conexion->prepare($sql_duplicado);
+                $stmt->bind_param("is", $viaje_id, $cedula);
+                $stmt->execute();
+
+                $pasajero_existente = $stmt->get_result()->fetch_assoc();
+
+                $stmt->close();
+
+                if ($pasajero_existente) {
+                    throw new Exception(
+                        "Esta cédula ya está registrada en el viaje seleccionado."
+                    );
+                }
+            }
+
             /* =============================================
                CALCULAR VALORES
 
