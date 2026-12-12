@@ -4,7 +4,7 @@
 $servidor = "localhost";
 $usuario = "root";
 $password = "";
-$basedatos = "NOMBRE_BASE_DATOS";
+$basedatos = "agenciaturismo";
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
